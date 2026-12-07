@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--ink:#604b50;--rose:#c7798b;--deep-rose:#a85f73;--paper:#fffaf4;--bg:#f9edf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 85% 80%,rgba(239,194,207,.55),transparent 30%),var(--bg);font-family:'DM Sans',sans-serif}
+.page{position:relative;z-index:1;width:min(760px,92%);min-height:100vh;margin:auto;padding:68px 18px 28px;text-align:center}
+.eyebrow,.date{letter-spacing:.22em;font-size:.68rem;font-weight:600;color:#ad7a87}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{margin:12px 0;font-size:clamp(2.5rem,8vw,4.4rem)}
+h1 em{color:var(--rose)}
+.intro{color:#90777d}
+.envelope-section{margin:58px auto 24px}
+.letter-toggle{position:absolute;width:1px;height:1px;opacity:0}
+.envelope{position:relative;display:block;width:min(340px,82vw);height:220px;margin:0 auto 25px;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(111,67,79,.15));perspective:900px;animation:float 4s ease-in-out infinite}
+.envelope-back{position:absolute;inset:0;border-radius:8px;background:#d997a7}
+.letter-preview{position:absolute;z-index:1;left:8%;top:7%;width:84%;height:84%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:var(--paper);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.preview-heart{color:var(--rose);font-size:1.5rem}.preview-title{font:1.15rem 'Playfair Display',Georgia,serif}.preview-small{color:#a58b91;font-size:.72rem;letter-spacing:.08em}
+.envelope-left,.envelope-right,.envelope-bottom{position:absolute;z-index:3;inset:0}
+.envelope-left{background:#e6a7b5;clip-path:polygon(0 0,52% 50%,0 100%)}
+.envelope-right{background:#dfa0af;clip-path:polygon(100% 0,48% 50%,100% 100%)}
+.envelope-bottom{background:#eab4bf;clip-path:polygon(0 100%,50% 47%,100% 100%)}
+.envelope-flap{position:absolute;z-index:5;inset:0;background:#cf8295;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .75s ease,z-index .1s .35s}
+.envelope-seal{position:absolute;z-index:6;top:48%;left:50%;transform:translate(-50%,-50%);color:#fff7f4;font-size:1.8rem;transition:opacity .25s}
+.hint{color:#a58b91;font-size:.78rem;margin-top:13px}
+.letter-modal{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:18px;background:rgba(65,42,49,.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.paper{width:min(590px,100%);max-height:88vh;overflow-y:auto;padding:clamp(25px,6vw,54px);text-align:left;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(205,170,177,.13) 32px);background-color:var(--paper);border:1px solid #f0dce0;box-shadow:0 22px 70px rgba(44,25,31,.2);transform:translateY(25px) scale(.97);transition:transform .45s ease}
+.paper .date{text-align:center;font-size:.6rem}.flower{text-align:center;color:#d18b9d;font-size:1.4rem;margin-top:20px}
+.paper h2{margin:18px 0 22px;color:#9d5e70;font-size:2rem}
+.paper p:not(.date){font:1.08rem/1.85 'Playfair Display',Georgia,serif;color:#68575a}
+.paper .closing{color:#a85f73;font-style:italic}.signature{margin-top:28px}.signature span{color:#a85f73;font-style:italic}
+.close-button{display:table;margin:28px auto 0;padding:12px 24px;border-radius:30px;color:white;background:var(--deep-rose);cursor:pointer;font:.9rem 'DM Sans',sans-serif;transition:background .2s,transform .2s}
+.close-button:hover{background:#914c61;transform:translateY(-2px)}
+/* CSS checkbox controls all main letter interactions and animations */
+.letter-toggle:checked~.envelope .envelope-flap{transform:rotateX(180deg);z-index:0}
+.letter-toggle:checked~.envelope .letter-preview{transform:translateY(-75px)}
+.letter-toggle:checked~.envelope .envelope-seal{opacity:0}
+.letter-toggle:checked~.letter-modal{opacity:1;visibility:visible;pointer-events:auto}
+.letter-toggle:checked~.letter-modal .paper{transform:translateY(0) scale(1)}
+.letter-toggle:focus-visible+.envelope{outline:3px solid var(--deep-rose);outline-offset:8px}
+footer{margin-top:48px;color:#ad8b94;font-size:.78rem}footer span{color:var(--rose)}
+.petal-layer span{position:fixed;z-index:0;top:-40px;color:#dfa0b2;opacity:.6;pointer-events:none;animation:fall 13s linear infinite}
+.petal-layer span:nth-child(1){left:5%;animation-delay:0s;font-size:18px}.petal-layer span:nth-child(2){left:14%;animation-delay:3s;font-size:14px}.petal-layer span:nth-child(3){left:25%;animation-delay:6s;font-size:16px}.petal-layer span:nth-child(4){left:37%;animation-delay:1s;font-size:20px}.petal-layer span:nth-child(5){left:49%;animation-delay:5s;font-size:15px}.petal-layer span:nth-child(6){left:61%;animation-delay:8s;font-size:18px}.petal-layer span:nth-child(7){left:72%;animation-delay:2s;font-size:17px}.petal-layer span:nth-child(8){left:83%;animation-delay:7s;font-size:20px}.petal-layer span:nth-child(9){left:93%;animation-delay:4s;font-size:14px}.petal-layer span:nth-child(10){left:31%;animation-delay:9s;font-size:13px}.petal-layer span:nth-child(11){left:56%;animation-delay:10s;font-size:15px}.petal-layer span:nth-child(12){left:88%;animation-delay:11s;font-size:17px}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(55px,110vh,0) rotate(480deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:480px){.page{padding-top:48px}.envelope-section{margin-top:44px}.paper h2{font-size:1.7rem}}
